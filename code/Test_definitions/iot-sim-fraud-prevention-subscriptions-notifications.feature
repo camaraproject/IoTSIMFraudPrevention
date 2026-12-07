@@ -2,6 +2,9 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Notification Deli
 
   This feature tests the end‑to‑end delivery of notifications for the explicit subscriptions model.
   It assumes the existence of:
+    - An existing subscription for IMEI change notifications and an existing subscription
+      for area change notifications, both created beforehand for the test device.
+      Their creation is covered in iot-sim-fraud-prevention-subscriptions-subscribe.feature.
     - A mock sink endpoint that can capture and verify incoming HTTP requests.
     - A test hook to trigger events (IMEI change, area change) for a given device.
     - The ability to control time or use short‑lived subscriptions for expiration tests.
@@ -9,14 +12,11 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Notification Deli
   Background: Common setup
     Given an environment at "apiRoot"
     And the resource "/iot-sim-fraud-prevention-subscriptions/vwip/subscriptions"
-    And the header "Content-Type" is set to "application/json"
-    And the header "Authorization" is set to a valid access token with scope "iot-sim-fraud-prevention-subscriptions:org.camaraproject.iot-sim-fraud-prevention-subscriptions.v0.imei-change:create"
-    And the header "x-correlator" complies with the schema at "#/components/schemas/XCorrelator"
     And a mock sink is available at "https://mock-sink.example.com/notify"
 
   @happy_path_imei_change
   Scenario: Receive notification when IMEI changes
-    Given a subscription for device with phoneNumber "+123456789"
+    Given an existing subscription for device with phoneNumber "+123456789"
     And the subscription type is "org.camaraproject.iot-sim-fraud-prevention-subscriptions.v0.imei-change"
     And the sink is set to "https://mock-sink.example.com/notify"
     And the sink uses an access token "valid-bearer-token"
@@ -31,7 +31,7 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Notification Deli
 
   @happy_path_area_change
   Scenario: Receive notification when area changes
-    Given a subscription for device with phoneNumber "+123456789"
+    Given an existing subscription for device with phoneNumber "+123456789"
     And the subscription type is "org.camaraproject.iot-sim-fraud-prevention-subscriptions.v0.area-change"
     And the sink is set to "https://mock-sink.example.com/notify"
     And the sink uses an access token "valid-bearer-token"
@@ -46,7 +46,7 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Notification Deli
 
   @expiration_time
   Scenario: No notification after subscription expires
-    Given a subscription for device with phoneNumber "+123456789"
+    Given an existing subscription for device with phoneNumber "+123456789"
     And the subscription type is "org.camaraproject.iot-sim-fraud-prevention-subscriptions.v0.imei-change"
     And subscriptionExpireTime is set to "2024-01-01T00:00:00Z" (a past date)
     And the sink is set to "https://mock-sink.example.com/notify"
@@ -55,7 +55,7 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Notification Deli
 
   @max_events_first_event
   Scenario: First event triggers a notification (below limit)
-    Given a subscription for device with phoneNumber "+123456789"
+    Given an existing subscription for device with phoneNumber "+123456789"
     And the subscription type is "org.camaraproject.iot-sim-fraud-prevention-subscriptions.v0.imei-change"
     And subscriptionMaxEvents is set to 2
     And the sink is set to "https://mock-sink.example.com/notify"
@@ -64,7 +64,7 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Notification Deli
 
   @max_events_second_event
   Scenario: Second event triggers a notification (still below limit)
-    Given a subscription for device with phoneNumber "+123456789"
+    Given an existing subscription for device with phoneNumber "+123456789"
     And the subscription type is "org.camaraproject.iot-sim-fraud-prevention-subscriptions.v0.imei-change"
     And subscriptionMaxEvents is set to 2
     And the sink is set to "https://mock-sink.example.com/notify"
@@ -74,7 +74,7 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Notification Deli
 
   @max_events_third_event
   Scenario: Third event does not trigger a notification (limit exceeded)
-    Given a subscription for device with phoneNumber "+123456789"
+    Given an existing subscription for device with phoneNumber "+123456789"
     And the subscription type is "org.camaraproject.iot-sim-fraud-prevention-subscriptions.v0.imei-change"
     And subscriptionMaxEvents is set to 2
     And the sink is set to "https://mock-sink.example.com/notify"
@@ -84,7 +84,7 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Notification Deli
 
   @deletion
   Scenario: No notification after subscription deleted
-    Given a subscription for device with phoneNumber "+123456789"
+    Given an existing subscription for device with phoneNumber "+123456789"
     And the subscription type is "org.camaraproject.iot-sim-fraud-prevention-subscriptions.v0.imei-change"
     And the sink is set to "https://mock-sink.example.com/notify"
     And the subscription has been deleted
