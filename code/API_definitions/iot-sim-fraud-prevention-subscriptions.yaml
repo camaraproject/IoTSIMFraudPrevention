@@ -69,15 +69,13 @@ servers:
         default: http://localhost:9091
         description: API root, defined by the service provider, e.g. `api.example.com` or `api.example.com/somepath`
 tags:
-  - name: Subscription Sim Card Fraud Prevention
-    description: Operations for creating fraud prevention event subscriptions
   - name: Subscription Management
-    description: Operations for managing existing subscriptions (list, retrieve, delete)
+    description: Operations for creating, listing, retrieving and deleting fraud prevention event subscriptions
 paths:
   /subscriptions:
     post:
       tags:
-        - Subscription Sim Card Fraud Prevention
+        - Subscription Management
       summary: Subscribe to IMEI or area change events
       description: |
         Create a subscription to receive notifications when the IMEI of a device changes or when it enters/leaves a restricted area.
