@@ -81,17 +81,13 @@ servers:
         default: http://localhost:9091
         description: API root, defined by the service provider, e.g. `api.example.com` or `api.example.com/somepath`
 tags:
-  - name: Bind Sim Card Fraud Prevention
-    description: Operations for binding SIM cards to devices or areas
-  - name: Unbind Sim Card Fraud Prevention
-    description: Operations for removing SIM card bindings or area restrictions
-  - name: Query Card Fraud Prevention
-    description: Operations for querying current binding and restriction status
+  - name: SIM Card Fraud Prevention
+    description: Operations for binding SIM cards to devices or areas, removing those bindings or area restrictions, and querying the current status
 paths:
   /bind:
     post:
       tags:
-        - Bind Sim Card Fraud Prevention
+        - SIM Card Fraud Prevention
       summary: Bind device IMEI or area restrictions
       description: |
         Bind a SIM card to the IMEI of the device currently using it, or restrict it to a geographic area.
@@ -195,7 +191,7 @@ paths:
   /unbind:
     post:
       tags:
-        - Unbind Sim Card Fraud Prevention
+        - SIM Card Fraud Prevention
       summary: Unbind device IMEI or area restrictions
       description: |
         Remove an existing IMEI binding or area restriction from a device.
@@ -295,7 +291,7 @@ paths:
   /query:
     post:
       tags:
-        - Query Card Fraud Prevention
+        - SIM Card Fraud Prevention
       summary: IoT SIM Fraud Prevention Query
       description: |
         Retrieve the current IMEI binding status and the current area restriction status of a device.
