@@ -114,7 +114,7 @@ paths:
             schema:
               $ref: "#/components/schemas/BindDeviceImeiRequest"
             examples:
-              INPUT_IPV4_ADDRESS:
+              BIND_BY_IPV4_ADDRESS:
                 summary: bind imei For One Device By IPv4 Address
                 description: Use the IPv4 address of a device for binding operations
                 value:
@@ -123,28 +123,28 @@ paths:
                       publicAddress: "203.0.113.0"
                       publicPort: 59765
                   bindType: "IMEIBIND"
-              INPUT_IPV6_ADDRESS:
+              BIND_BY_IPV6_ADDRESS:
                 summary: bind imei For One Device By IPv6 Address
                 description: Use the IPv6 address of a device for binding operations
                 value:
                   device:
                     ipv6Address: "2001:db8:85a3:8d3:1319:8a2e:370:7344"
                   bindType: "IMEIBIND"
-              INPUT_PHONE_NUMBER:
+              BIND_BY_PHONE_NUMBER:
                 summary: bind imei For One Device By Phone Number
                 description: Use a device's number for binding operation
                 value:
                   device:
                     phoneNumber: "+123456789"
                   bindType: "IMEIBIND"
-              INPUT_NETWORK_ACCESS_IDENTIFIER:
+              BIND_BY_NETWORK_ACCESS_IDENTIFIER:
                 summary: bind imei For One Device By Network Access Identifier
                 description: Use a device's network access identifier for binding operations
                 value:
                   device:
                     networkAccessIdentifier: "123456789@domain.com"
                   bindType: "IMEIBIND"
-              INPUT_BIND_TYPE:
+              BIND_WITH_3_LEGGED_TOKEN:
                 summary: bind imei For One Device By 3 Legged Token
                 description: Use a 3 Legged Token for binding operations (no device object needed)
                 value:
@@ -214,7 +214,7 @@ paths:
             schema:
               $ref: "#/components/schemas/UnBindDeviceImeiRequest"
             examples:
-              INPUT_IPV4_ADDRESS:
+              UNBIND_BY_IPV4_ADDRESS:
                 summary: unbind imei For One Device By IPv4 Address
                 description: Use the IPv4 address of a device for unbinding operations
                 value:
@@ -223,28 +223,28 @@ paths:
                       publicAddress: "203.0.113.0"
                       publicPort: 59765
                   unBindType: "IMEIBIND"
-              INPUT_IPV6_ADDRESS:
+              UNBIND_BY_IPV6_ADDRESS:
                 summary: unbind imei For One Device By IPv6 Address
                 description: Use the IPv6 address of a device for unbinding operations
                 value:
                   device:
                     ipv6Address: "2001:db8:85a3:8d3:1319:8a2e:370:7344"
                   unBindType: "IMEIBIND"
-              INPUT_PHONE_NUMBER:
+              UNBIND_BY_PHONE_NUMBER:
                 summary: unbind imei For One Device By Phone Number
                 description: Use a device's number for unbinding operation
                 value:
                   device:
                     phoneNumber: "+123456789"
                   unBindType: "IMEIBIND"
-              INPUT_NETWORK_ACCESS_IDENTIFIER:
+              UNBIND_BY_NETWORK_ACCESS_IDENTIFIER:
                 summary: unbind imei For One Device By Network Access Identifier
                 description: Use a device's network access identifier for unbinding operations
                 value:
                   device:
                     networkAccessIdentifier: "123456789@domain.com"
                   unBindType: "IMEIBIND"
-              INPUT_UNBIND_TYPE:
+              UNBIND_WITH_3_LEGGED_TOKEN:
                 summary: unbind imei For One Device By 3 Legged Token
                 description: Use a 3 Legged Token for unbinding operations (no device object needed)
                 value:
@@ -315,7 +315,7 @@ paths:
             schema:
               $ref: "#/components/schemas/QueryRequest"
             examples:
-              INPUT_IPV4_ADDRESS:
+              QUERY_BY_IPV4_ADDRESS:
                 summary: query For One Device By IPv4 Address
                 description: Use the IPv4 address of a device for query operations
                 value:
@@ -324,28 +324,28 @@ paths:
                       publicAddress: "203.0.113.0"
                       publicPort: 59765
                   queryType: "IMEIBIND"
-              INPUT_IPV6_ADDRESS:
+              QUERY_BY_IPV6_ADDRESS:
                 summary: query For One Device By IPv6 Address
                 description: Use the IPv6 address of a device for query operations
                 value:
                   device:
                     ipv6Address: "2001:db8:85a3:8d3:1319:8a2e:370:7344"
                   queryType: "IMEIBIND"
-              INPUT_PHONE_NUMBER:
+              QUERY_BY_PHONE_NUMBER:
                 summary: query For One Device By Phone Number
                 description: Use a device's number for query operation
                 value:
                   device:
                     phoneNumber: "+123456789"
                   queryType: "IMEIBIND"
-              INPUT_NETWORK_ACCESS_IDENTIFIER:
+              QUERY_BY_NETWORK_ACCESS_IDENTIFIER:
                 summary: query For One Device By Network Access Identifier
                 description: Use a device's network access identifier for query operations
                 value:
                   device:
                     networkAccessIdentifier: "123456789@domain.com"
                   queryType: "IMEIBIND"
-              INPUT_UNBIND_TYPE:
+              QUERY_WITH_3_LEGGED_TOKEN:
                 summary: query For One Device By 3 Legged Token
                 description: Use a 3 Legged Token for query operations (no device object needed)
                 value:

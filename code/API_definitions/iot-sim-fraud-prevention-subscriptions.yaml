@@ -89,7 +89,7 @@ paths:
             schema:
               $ref: "#/components/schemas/SubscribeFraudPreventionRequest"
             examples:
-              INPUT_IPV4_ADDRESS:
+              SUBSCRIBE_BY_IPV4_ADDRESS:
                 summary: Subscription For One Device By IPv4 Address
                 description: Use the IPv4 address of a device for subscription operations
                 value:
@@ -111,7 +111,7 @@ paths:
                     accessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
                     accessTokenExpiresUtc: "2024-03-23T05:40:58.469Z"
                     accessTokenType: "bearer"
-              INPUT_IPV6_ADDRESS:
+              SUBSCRIBE_BY_IPV6_ADDRESS:
                 summary: Subscription For One Device By IPV6 Address
                 description: Use the IPv6 address of a device for subscription operations
                 value:
@@ -131,7 +131,7 @@ paths:
                     accessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
                     accessTokenExpiresUtc: "2024-03-23T05:40:58.469Z"
                     accessTokenType: "bearer"
-              INPUT_PHONE_NUMBER:
+              SUBSCRIBE_BY_PHONE_NUMBER:
                 summary: Subscription For One Device By Device Number
                 description: Use a device's phone number for subscription operation
                 value:
@@ -151,7 +151,7 @@ paths:
                     accessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
                     accessTokenExpiresUtc: "2024-03-23T05:40:58.469Z"
                     accessTokenType: "bearer"
-              INPUT_NETWORK_ACCESS_IDENTIFIER:
+              SUBSCRIBE_BY_NETWORK_ACCESS_IDENTIFIER:
                 summary: Subscription For One Device By Network Access Identification
                 description: Use a device's network access identifier for subscription operations
                 value:
