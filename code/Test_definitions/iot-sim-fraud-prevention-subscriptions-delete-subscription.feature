@@ -38,3 +38,82 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Operation deleteS
     And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response body complies with the schema defined by "#/components/schemas/SubscriptionAsync"
     And the response property "$.id" is not empty
+
+######### Error Scenarios ######################################
+
+  @iot_sim_fraud_prevention_subscriptions_delete_400.1_invalid_subscription_id
+  Scenario: Error response for a subscriptionId that does not comply with the schema
+    Given the path parameter "subscriptionId" is set to a value that does not comply with the schema at "#/components/schemas/SubscriptionId"
+    When the HTTP DELETE request "deleteSubscription" is sent
+    Then the response code is 400
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
+    And the response property "$.status" is 400
+    And the response property "$.code" is "INVALID_ARGUMENT"
+    And the response property "$.message" contains a user friendly text
+
+  @iot_sim_fraud_prevention_subscriptions_delete_401.1_no_authorization_header
+  Scenario: Error response for no header "Authorization"
+    Given the header "Authorization" is not sent
+    When the HTTP DELETE request "deleteSubscription" is sent
+    Then the response code is 401
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
+    And the response property "$.status" is 401
+    And the response property "$.code" is "UNAUTHENTICATED"
+    And the response property "$.message" contains a user friendly text
+
+  @iot_sim_fraud_prevention_subscriptions_delete_401.2_expired_access_token
+  Scenario: Error response for expired access token
+    Given the header "Authorization" is set to an expired access token
+    When the HTTP DELETE request "deleteSubscription" is sent
+    Then the response code is 401
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
+    And the response property "$.status" is 401
+    And the response property "$.code" is "UNAUTHENTICATED"
+    And the response property "$.message" contains a user friendly text
+
+  @iot_sim_fraud_prevention_subscriptions_delete_401.3_invalid_access_token
+  Scenario: Error response for invalid access token
+    Given the header "Authorization" is set to an invalid access token
+    When the HTTP DELETE request "deleteSubscription" is sent
+    Then the response code is 401
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
+    And the response property "$.status" is 401
+    And the response property "$.code" is "UNAUTHENTICATED"
+    And the response property "$.message" contains a user friendly text
+
+  @iot_sim_fraud_prevention_subscriptions_delete_403.1_missing_access_token_scope
+  Scenario: Error response for missing access token scope
+    Given the header "Authorization" is set to an access token that does not include scope "iot-sim-fraud-prevention-subscriptions:delete"
+    When the HTTP DELETE request "deleteSubscription" is sent
+    Then the response code is 403
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
+    And the response property "$.status" is 403
+    And the response property "$.code" is "PERMISSION_DENIED"
+    And the response property "$.message" contains a user friendly text
+
+  @iot_sim_fraud_prevention_subscriptions_delete_403.2_subscription_mismatch
+  Scenario: Error response for an access token inconsistent with the requested subscription
+    Given the header "Authorization" is set to a valid access token that is not consistent with the subscription identified by "subscriptionId"
+    When the HTTP DELETE request "deleteSubscription" is sent
+    Then the response code is 403
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
+    And the response property "$.status" is 403
+    And the response property "$.code" is "SUBSCRIPTION_MISMATCH"
+    And the response property "$.message" contains a user friendly text
+
+  @iot_sim_fraud_prevention_subscriptions_delete_404.1_subscription_not_found
+  Scenario: Error response for a subscriptionId that does not identify an existing subscription
+    Given the path parameter "subscriptionId" is compliant with the schema but does not identify an existing subscription
+    When the HTTP DELETE request "deleteSubscription" is sent
+    Then the response code is 404
+    And the response header "x-correlator" has same value as the request header "x-correlator"
+    And the response header "Content-Type" is "application/json"
+    And the response property "$.status" is 404
+    And the response property "$.code" is "NOT_FOUND"
+    And the response property "$.message" contains a user friendly text
