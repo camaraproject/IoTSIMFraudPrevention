@@ -49,8 +49,8 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Operation getSubs
     Given the path parameter "subscriptionId" is set to a value that does not comply with the schema at "#/components/schemas/SubscriptionId"
     When the HTTP GET request "getSubscription" is sent
     Then the response code is 400
-    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response header "Content-Type" is "application/json"
+    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response property "$.status" is 400
     And the response property "$.code" is "INVALID_ARGUMENT"
     And the response property "$.message" contains a user friendly text
@@ -60,8 +60,8 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Operation getSubs
     Given the header "Authorization" is not sent
     When the HTTP GET request "getSubscription" is sent
     Then the response code is 401
-    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response header "Content-Type" is "application/json"
+    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response property "$.status" is 401
     And the response property "$.code" is "UNAUTHENTICATED"
     And the response property "$.message" contains a user friendly text
@@ -71,8 +71,8 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Operation getSubs
     Given the header "Authorization" is set to an expired access token
     When the HTTP GET request "getSubscription" is sent
     Then the response code is 401
-    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response header "Content-Type" is "application/json"
+    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response property "$.status" is 401
     And the response property "$.code" is "UNAUTHENTICATED"
     And the response property "$.message" contains a user friendly text
@@ -82,8 +82,8 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Operation getSubs
     Given the header "Authorization" is set to an invalid access token
     When the HTTP GET request "getSubscription" is sent
     Then the response code is 401
-    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response header "Content-Type" is "application/json"
+    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response property "$.status" is 401
     And the response property "$.code" is "UNAUTHENTICATED"
     And the response property "$.message" contains a user friendly text
@@ -93,8 +93,8 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Operation getSubs
     Given the header "Authorization" is set to an access token that does not include scope "iot-sim-fraud-prevention-subscriptions:read"
     When the HTTP GET request "getSubscription" is sent
     Then the response code is 403
-    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response header "Content-Type" is "application/json"
+    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response property "$.status" is 403
     And the response property "$.code" is "PERMISSION_DENIED"
     And the response property "$.message" contains a user friendly text
@@ -104,8 +104,8 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Operation getSubs
     Given the header "Authorization" is set to a valid access token that is not consistent with the subscription identified by "subscriptionId"
     When the HTTP GET request "getSubscription" is sent
     Then the response code is 403
-    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response header "Content-Type" is "application/json"
+    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response property "$.status" is 403
     And the response property "$.code" is "SUBSCRIPTION_MISMATCH"
     And the response property "$.message" contains a user friendly text
@@ -115,8 +115,8 @@ Feature: CAMARA IoT SIM Fraud Prevention Subscriptions, vwip - Operation getSubs
     Given the path parameter "subscriptionId" is compliant with the schema but does not identify an existing subscription
     When the HTTP GET request "getSubscription" is sent
     Then the response code is 404
-    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response header "Content-Type" is "application/json"
+    And the response header "x-correlator" has same value as the request header "x-correlator"
     And the response property "$.status" is 404
     And the response property "$.code" is "NOT_FOUND"
     And the response property "$.message" contains a user friendly text
